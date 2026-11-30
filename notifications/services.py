@@ -241,10 +241,8 @@ def publication_preview(user, cleaned, notice=None):
                   for kind, targets in groups.items() for target in targets]
         for purpose, groups in payload.items()
     }
-    if not can_publish_notices(user) or not has_distribution_scope(
-        user, PUBLISH_GROUP_PREFIX, cleaned["che_do_phan_phoi"], criteria["phan_phoi"],
-    ):
-        raise PermissionDenied("Bạn chưa được giao đủ phạm vi phân phối để phát hành.")
+    if not can_publish_notices(user):
+    raise PermissionDenied("Bạn không có quyền phát hành thông báo.")
     _, recipients = _resolve_audiences(
         cleaned["che_do_doc"], cleaned["che_do_phan_phoi"], criteria["doc"], criteria["phan_phoi"],
     )
@@ -385,11 +383,6 @@ def publish_notice(*, notice_id, user, request_key, reviewed_recipients, request
                 raise ValidationError({"tieu_de": "Cần nhập tiêu đề trước khi phát hành."})
             if not post.noi_dung.strip():
                 raise ValidationError({"noi_dung": "Cần nhập nội dung trước khi phát hành."})
-            if not has_distribution_scope(
-                user, PUBLISH_GROUP_PREFIX, notice.che_do_phan_phoi,
-                notice.tieu_chi.filter(muc_dich="phan_phoi"),
-            ):
-                raise PermissionDenied("Bạn chưa được giao đủ phạm vi phân phối để phát hành.")
             recipients = _notice_recipients(notice)
             if recipients != reviewed_recipients:
                 raise ValidationError("Danh sách người nhận đã thay đổi. Hãy xem trước lại.")
