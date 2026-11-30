@@ -242,7 +242,7 @@ def publication_preview(user, cleaned, notice=None):
         for purpose, groups in payload.items()
     }
     if not can_publish_notices(user):
-    raise PermissionDenied("Bạn không có quyền phát hành thông báo.")
+        raise PermissionDenied("Bạn không có quyền phát hành thông báo.")
     _, recipients = _resolve_audiences(
         cleaned["che_do_doc"], cleaned["che_do_phan_phoi"], criteria["doc"], criteria["phan_phoi"],
     )
